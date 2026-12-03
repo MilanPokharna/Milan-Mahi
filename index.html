@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only dark">
+<meta name="theme-color" content="#150a24">
+<meta name="darkreader-lock">
 <title>Milan &amp; Mahi Wedding Invitation</title>
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,16 +15,16 @@
 /* Layout idea: a night on Lake Pichola. Palace doors open onto a single scrolling
    column: arch with the names, a gold foil to scratch for the date, countdown, venue. */
 :root{
-  color-scheme: dark;
+  color-scheme: only dark;
   --night:#150a24;
   --dusk:#2b1239;
   --plum:#3d1a4a;
-  --gold:#e6c481;
+  --gold:#f2d596;
   --gold-deep:#b98a3c;
   --kesar:#f08a24;
   --rose:#e0607f;
-  --ivory:#f9eeda;
-  --muted:#cdb9c9;
+  --ivory:#fff6e6;
+  --muted:#eadbe6;
   --display:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive;
   --body:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
 }
@@ -37,6 +40,7 @@ body{
   color:var(--ivory);
   font-family:var(--body);
   font-size:19px;
+  font-weight:500;
   line-height:1.5;
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
@@ -45,7 +49,7 @@ html.js body.locked{overflow:hidden;height:100%}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 main{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:clamp(72px,14vh,128px);padding:0 20px 96px}
 section{width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
-.eyebrow{font-size:.74em;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.eyebrow{font-weight:600;font-size:.74em;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
 h2{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,10vw,3.4rem);line-height:1.1;color:var(--gold);text-wrap:balance}
 p{max-width:34ch;text-wrap:balance}
 .soft{color:var(--muted);font-style:italic}
@@ -104,7 +108,7 @@ body.opened .arch path:not(.fill){animation:draw 3.2s ease .5s both}
 @keyframes draw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
 .lantern{position:absolute;top:22%;left:50%;width:22px;margin-left:-11px;transform-origin:50% -60px;animation:sway 5s ease-in-out infinite}
 .lantern::before{content:"";position:absolute;left:50%;bottom:100%;width:1px;height:60px;background:linear-gradient(transparent,var(--gold))}
-.lantern i{display:block;height:30px;border-radius:40% 40% 46% 46%;background:radial-gradient(circle at 50% 60%,#fff2c4,var(--kesar) 60%,#a9480f);box-shadow:0 0 28px 8px rgba(240,138,36,.55)}
+.lantern i{display:block;height:30px;border-radius:40% 40% 46% 46%;background:radial-gradient(circle at 50% 60%,#fffbe0 0%,#ffe08a 35%,#ffb640 70%,#f08a24 100%);box-shadow:0 0 30px 10px rgba(255,190,90,.6)}
 @keyframes sway{0%,100%{rotate:-5deg}50%{rotate:5deg}}
 .arch > *:not(svg):not(.lantern){position:relative}
 .name{font-family:var(--display);font-size:clamp(3.4rem,17vw,5rem);line-height:.95;color:var(--ivory);text-shadow:0 0 24px rgba(230,196,129,.35)}
@@ -183,8 +187,8 @@ html.js .rv.in{opacity:1;transform:none}
 .wish-form input::placeholder{color:var(--muted);font-style:italic}
 .wish-form button{font:inherit;font-weight:600;font-size:.9em;border:0;cursor:pointer;justify-content:center}
 .wl{position:fixed;left:var(--x,50%);bottom:-190px;width:170px;margin-left:-85px;z-index:5;pointer-events:none;animation:rise var(--t,10s) linear both}
-.wl-b{display:flex;flex-direction:column;align-items:center;gap:10px;filter:drop-shadow(0 0 18px rgba(255,170,70,.8));animation:wsway 4s ease-in-out infinite alternate}
-.wl-b i{display:block;width:52px;height:68px;clip-path:polygon(6% 0,94% 0,76% 100%,24% 100%);background:radial-gradient(60% 50% at 50% 96%,#fff6cf 0%,#ffc45e 35%,#f08a24 70%,#b9500f 100%);animation:flick 1.3s ease-in-out infinite alternate}
+.wl-b{display:flex;flex-direction:column;align-items:center;gap:10px;filter:drop-shadow(0 0 18px rgba(255,200,110,.85));animation:wsway 4s ease-in-out infinite alternate}
+.wl-b i{display:block;width:52px;height:68px;clip-path:polygon(6% 0,94% 0,76% 100%,24% 100%);background:radial-gradient(70% 60% at 50% 96%,#fffbe0 0%,#ffe08a 35%,#ffb640 70%,#f08a24 100%);animation:flick 1.3s ease-in-out infinite alternate}
 .wl-b span{font-style:italic;font-size:.85em;line-height:1.25;text-align:center;color:var(--ivory);overflow-wrap:anywhere}
 @keyframes rise{0%{transform:translateY(0);opacity:0}6%{opacity:1}75%{opacity:1}100%{transform:translateY(-135vh) scale(.6);opacity:0}}
 @keyframes wsway{from{transform:translateX(-16px) rotate(-4deg)}to{transform:translateX(16px) rotate(4deg)}}
@@ -207,6 +211,32 @@ html.js .rv.in{opacity:1;transform:none}
 .fam em,.sign em{font-family:var(--body);font-style:italic;font-size:.55em;color:var(--kesar);padding:0 .15em}
 .amp{font-family:var(--body);font-style:italic;font-size:1.9rem}
 .cals{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px}
+
+/* ---------- Unite to reveal ---------- */
+.unite{--dist:110px;--p:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.unite::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 44%,rgba(255,205,120,.6),transparent 62%);opacity:var(--p);pointer-events:none}
+.unite .date{opacity:0;transform:scale(.7);transition:opacity .9s ease .35s,transform 1s cubic-bezier(.3,1.5,.4,1) .35s}
+.unite.done .date{animation:none;opacity:1;transform:none}
+.orbs{position:absolute;inset:0;transition:opacity .6s ease}
+.unite:not(.drag):not(.done) .orbs{animation:beckon 2.4s ease-in-out infinite}
+@keyframes beckon{0%,100%{transform:scale(1)}50%{transform:scale(.9)}}
+.thread{position:absolute;left:50%;top:44%;height:1px;width:calc(var(--dist)*2);margin-left:calc(var(--dist)*-1);background:repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 12px);opacity:.8}
+.orb{position:absolute;left:50%;top:44%;width:56px;height:56px;margin:-28px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff6da,#f2d596 38%,#b98a3c 85%);color:#3a1a12;font-weight:600;font-size:1.5rem;line-height:1;box-shadow:0 0 calc(10px + 34px*var(--p)) calc(2px + 10px*var(--p)) rgba(255,205,120,.75),0 6px 16px rgba(0,0,0,.5)}
+.orb::after{content:attr(data-n);position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:9px;font-size:.6rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.orb.l{transform:translateX(calc(var(--dist)*-1))}
+.orb.r{transform:translateX(var(--dist))}
+.unite:not(.drag) .orb,.unite:not(.drag) .thread{transition:transform .6s cubic-bezier(.3,1.4,.4,1),width .6s ease,margin .6s ease}
+.unite.done .orbs{opacity:0}
+.unite.done .orb{transform:scale(1.9)}
+.unite .hint{position:absolute;left:0;right:0;bottom:12px;max-width:none;font-size:.85em;transition:opacity .4s ease}
+.unite.done .hint{opacity:0}
+.unite.done{cursor:default}
+
+/* ---------- Rolling digits ---------- */
+.count strong{display:flex;justify-content:center}
+.dg{display:block;height:1.1em;overflow:hidden}
+.dg > span{display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.dg > span > span{display:block;height:1.1em;line-height:1.1}
 
 /* ---------- Closing ---------- */
 .closing{gap:12px;padding-top:8px}
@@ -237,7 +267,6 @@ html.js .rv.in{opacity:1;transform:none}
       <p class="eyebrow">Tap the seal to open</p>
     </div>
   </div>
-  
 </div>
 
 <main>
@@ -261,13 +290,11 @@ html.js .rv.in{opacity:1;transform:none}
         <path d="M150 50V36M150 36a5 5 0 1 1 0-10a5 5 0 1 1 0 10M150 26V16"/>
       </svg>
       <div class="lantern" aria-hidden="true"><i></i></div>
-      
       <h1 aria-label="Milan and Mahi">
         <span class="name" data-split>Milan</span>
         <span class="amp fadeup" style="--d:1.7s" aria-hidden="true">&amp;</span>
         <span class="name" data-split data-offset="6">Mahi</span>
       </h1>
-      
     </div>
     <div class="waves fadeup" style="--d:3s" aria-hidden="true">
       <svg viewBox="0 0 600 26" preserveAspectRatio="none">
@@ -283,14 +310,19 @@ html.js .rv.in{opacity:1;transform:none}
 
   <section id="date">
     <p class="eyebrow rv">Save the date</p>
-    <h2 class="rv" style="--d:.1s">Scratch the gold</h2>
-    <div class="scratch rv" style="--d:.2s" id="scratch">
+    <h2 class="rv" style="--d:.1s">Bring them together</h2>
+    <div class="scratch unite rv" style="--d:.2s" id="unite">
       <div class="date">
         <span class="day">Tuesday</span>
         <span class="big">02<b>&middot;</b>02<b>&middot;</b>27</span>
         <span class="mon">2 February 2027</span>
       </div>
-      <canvas id="foil" aria-label="Gold foil covering the wedding date"></canvas>
+      <div class="orbs" aria-hidden="true">
+        <span class="thread"></span>
+        <span class="orb l" data-n="Milan">M</span>
+        <span class="orb r" data-n="Mahi">M</span>
+      </div>
+      <p class="soft hint">Slide Milan and Mahi together</p>
     </div>
     <button class="linkbtn rv" style="--d:.3s" id="revealBtn" type="button">Reveal the date for me</button>
   </section>
@@ -408,116 +440,11 @@ html.js .rv.in{opacity:1;transform:none}
   /* ----- petals on tap ----- */
   document.addEventListener('pointerdown',function(e){
     if(!body.classList.contains('opened')) return;
-    if(e.target.closest('#foil,a,button,input')) return;
+    if(e.target.closest('#unite,a,button,input')) return;
     burst(e.clientX,e.clientY,16);
   });
 
   /* ----- scroll reveal ----- */
   var rv=document.querySelectorAll('.rv');
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); },{threshold:.15});
-    rv.forEach(function(el){ io.observe(el); });
-  } else rv.forEach(function(el){ el.classList.add('in'); });
-
-  /* ----- scratch card ----- */
-  var box=document.getElementById('scratch'), foil=document.getElementById('foil'), fx=foil.getContext('2d'), moves=0, down=false, last=null;
-  function paintFoil(){
-    var r=box.getBoundingClientRect(), d=Math.min(window.devicePixelRatio||1,2);
-    if(!r.width) return;
-    foil.width=r.width*d; foil.height=r.height*d; fx.setTransform(d,0,0,d,0,0);
-    var g=fx.createLinearGradient(0,0,r.width,r.height);
-    g.addColorStop(0,'#f8e3ae'); g.addColorStop(.3,'#d9ae5c'); g.addColorStop(.5,'#fff1c9'); g.addColorStop(.7,'#c4923f'); g.addColorStop(1,'#ecd08f');
-    fx.globalCompositeOperation='source-over'; fx.fillStyle=g; fx.fillRect(0,0,r.width,r.height);
-    fx.fillStyle='rgba(120,78,20,.18)';
-    for(var i=0;i<900;i++) fx.fillRect(Math.random()*r.width,Math.random()*r.height,1.2,1.2);
-    fx.fillStyle='#5a3610'; fx.textAlign='center'; fx.textBaseline='middle';
-    fx.font='italic 500 22px "Cormorant Garamond", Georgia, serif';
-    fx.fillText('Scratch here with your finger', r.width/2, r.height/2-8);
-    fx.font='600 11px "Cormorant Garamond", Georgia, serif';
-    fx.fillText('T O   R E V E A L   T H E   D A T E', r.width/2, r.height/2+20);
-  }
-  function pos(e){ var r=foil.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; }
-  function scratch(p){
-    fx.globalCompositeOperation='destination-out'; fx.lineWidth=44; fx.lineCap='round'; fx.lineJoin='round';
-    fx.beginPath(); fx.moveTo(last?last.x:p.x,last?last.y:p.y); fx.lineTo(p.x+.01,p.y+.01); fx.stroke(); last=p;
-    if(++moves%10===0) check();
-  }
-  function check(){
-    try{
-      var d=fx.getImageData(0,0,foil.width,foil.height).data, clear=0, tot=0;
-      for(var i=3;i<d.length;i+=4*40){ tot++; if(d[i]<40) clear++; }
-      if(clear/tot>.42) finish();
-    }catch(err){}
-  }
-  function finish(){
-    if(box.classList.contains('done')) return;
-    box.classList.add('done');
-    var r=box.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2,60);
-    document.getElementById('revealBtn').style.visibility='hidden';
-  }
-  foil.addEventListener('pointerdown',function(e){ down=true; last=null; try{foil.setPointerCapture(e.pointerId);}catch(x){} scratch(pos(e)); e.preventDefault(); });
-  foil.addEventListener('pointermove',function(e){ if(down) scratch(pos(e)); });
-  ['pointerup','pointercancel'].forEach(function(n){ foil.addEventListener(n,function(){ down=false; last=null; check(); }); });
-  document.getElementById('revealBtn').addEventListener('click',finish);
-  paintFoil();
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if(!moves) paintFoil(); });
-  var rw=window.innerWidth;
-  window.addEventListener('resize',function(){ if(window.innerWidth!==rw && !box.classList.contains('done')){ rw=window.innerWidth; moves=0; paintFoil(); } });
-
-  /* ----- countdown (midnight IST, 2 Feb 2027) ----- */
-  var target=new Date('2027-02-02T00:00:00+05:30').getTime();
-  var els={d:document.getElementById('cd'),h:document.getElementById('ch'),m:document.getElementById('cm'),s:document.getElementById('cs')};
-  function set(el,v){ v=String(v).padStart(2,'0'); if(el.textContent!==v){ el.textContent=v; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); } }
-  function tick(){
-    var diff=target-Date.now();
-    if(diff<=0){
-      set(els.d,0);set(els.h,0);set(els.m,0);set(els.s,0);
-      document.getElementById('cdNote').textContent = diff>-864e5 ? 'Today is the day' : 'Milan and Mahi are married';
-      return;
-    }
-    var s=Math.floor(diff/1000);
-    set(els.d,Math.floor(s/86400)); set(els.h,Math.floor(s%86400/3600)); set(els.m,Math.floor(s%3600/60)); set(els.s,s%60);
-  }
-  tick(); setInterval(tick,1000);
-
-  /* ----- wish lanterns ----- */
-  var released=0, wi=document.getElementById('wishText'), wc=document.getElementById('wishCount');
-  function lantern(text,x,delay){
-    var el=document.createElement('div'); el.className='wl';
-    el.style.setProperty('--x',x+'%'); el.style.setProperty('--t',(9+Math.random()*5)+'s');
-    el.style.animationDelay=(delay||0)+'s';
-    var b=document.createElement('div'); b.className='wl-b'; b.style.animationDuration=(3+Math.random()*2)+'s';
-    b.appendChild(document.createElement('i'));
-    if(text){ var l=document.createElement('span'); l.textContent=text; b.appendChild(l); }
-    el.appendChild(b); document.body.appendChild(el);
-    el.addEventListener('animationend',function(e){ if(e.target===el) el.remove(); });
-  }
-  document.getElementById('wishForm').addEventListener('submit',function(e){
-    e.preventDefault();
-    var text=wi.value.trim().slice(0,60);
-    lantern(text,22+Math.random()*56,0);
-    lantern('',10+Math.random()*20,.6); lantern('',70+Math.random()*20,1.1);
-    released++;
-    wc.textContent = released===1 ? 'Your lantern is on its way to the stars' : released+' lanterns are on their way to the stars';
-    wi.value=''; wi.blur();
-    burst(W/2,H-40,24);
-  });
-  var wishSec=document.getElementById('wish');
-  if('IntersectionObserver' in window){
-    var wio=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ wio.disconnect(); for(var i=0;i<5;i++) lantern('',12+i*19,i*.9); } },{threshold:.4});
-    wio.observe(wishSec);
-  }
-
-  /* ----- venue tilt ----- */
-  var card=document.getElementById('venueCard');
-  if(!reduce){
-    card.addEventListener('pointermove',function(e){
-      var r=card.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-      card.style.setProperty('--ry',(x*14)+'deg'); card.style.setProperty('--rx',(-y*10)+'deg');
-    });
-    ['pointerleave','pointerup','pointercancel'].forEach(function(n){ card.addEventListener(n,function(){ card.style.setProperty('--ry','0deg'); card.style.setProperty('--rx','0deg'); }); });
-  }
-})();
-</script>
-</body>
-</html>
+    var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
