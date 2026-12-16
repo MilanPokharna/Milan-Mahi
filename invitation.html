@@ -370,6 +370,13 @@ html.js .rv.in{opacity:1;transform:none}
 .rsvp.sent .thanks{display:flex}
 .tname{font-family:var(--display);font-size:clamp(2.2rem,10vw,2.9rem);line-height:1.15;color:var(--red);max-width:none}
 .tline{font-style:italic;font-weight:600;max-width:26ch}
+.wl{position:fixed;left:var(--x,50%);bottom:-230px;width:190px;margin-left:-95px;z-index:6;pointer-events:none;animation:lrise var(--t,11s) linear both}
+.wl-b{display:flex;flex-direction:column;align-items:center;gap:4px;animation:lsway 4s ease-in-out infinite alternate}
+.wl-b i{display:block;width:calc(96px*var(--s,1));height:calc(104px*var(--s,1));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 130'%3E%3Cdefs%3E%3CradialGradient id='h'%3E%3Cstop offset='0' stop-color='%23ffb84a' stop-opacity='.75'/%3E%3Cstop offset='.5' stop-color='%23ffb84a' stop-opacity='.28'/%3E%3Cstop offset='1' stop-color='%23ffb84a' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='g' cx='50%25' cy='92%25' r='85%25'%3E%3Cstop offset='0' stop-color='%23fffbe0'/%3E%3Cstop offset='.3' stop-color='%23ffe08a'/%3E%3Cstop offset='.65' stop-color='%23ffb640'/%3E%3Cstop offset='1' stop-color='%23ef7f2a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='60' cy='66' r='58' fill='url%28%23h%29'/%3E%3Cpolygon points='34%2C30 86%2C30 77%2C100 43%2C100' fill='url%28%23g%29' stroke='%23a3344c' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M34 30Q60 20 86 30' fill='none' stroke='%23a3344c' stroke-width='1.6'/%3E%3Cpath d='M47 30L50 100M73 30L70 100' stroke='%23c9781a' stroke-width='.8' opacity='.55'/%3E%3Crect x='43' y='100' width='34' height='5' rx='2' fill='%23a3344c'/%3E%3Cpath d='M60 84c4 5 5 8 5 10a5 5 0 0 1-10 0c0-2 1-5 5-10z' fill='%23fff6cf'/%3E%3C/svg%3E") center/100% 100% no-repeat;animation:lflick 1.3s ease-in-out infinite alternate}
+.wl-b span{padding:6px 12px;border-radius:12px;border:1px solid var(--gold-lt);background:rgba(255,251,242,.94);box-shadow:0 6px 16px rgba(163,52,76,.15);font-size:.82em;font-style:italic;font-weight:600;line-height:1.25;text-align:center;color:var(--ink);overflow-wrap:anywhere}
+@keyframes lrise{0%{transform:translateY(0);opacity:0}6%{opacity:1}80%{opacity:1}100%{transform:translateY(-140vh) scale(.7);opacity:0}}
+@keyframes lsway{from{transform:translateX(-16px) rotate(-4deg)}to{transform:translateX(16px) rotate(4deg)}}
+@keyframes lflick{from{filter:brightness(.94)}to{filter:brightness(1.12)}}
 .tag{display:flex;flex-direction:column;align-items:center;gap:8px}
 .tag strong{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,10vw,3rem);line-height:1.15;color:var(--red);overflow-wrap:anywhere}
 
@@ -539,15 +546,14 @@ html.js .rv.in{opacity:1;transform:none}
         <span class="pin" aria-hidden="true"><i></i></span>
         <h3>Shubh Kesar Garden</h3>
         <span class="city">Shobhagpura, 100 Feet Road<br>Udaipur (Raj.)</span>
-        <a class="cta" href="https://maps.app.goo.gl/3nacAYXS8zRJvCnh9" target="_blank" rel="noopener">
+        <a class="cta" href="https://www.google.com/maps/place/Shubh+Kesar+Garden/@24.59731,73.7092884,17z/data=!3m1!4b1!4m6!3m5!1s0x3967e5a241bdf0cf:0xa9dbf183db134d28!8m2!3d24.59731!4d73.7092884!16s%2Fg%2F11c6qd5njv" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>
           Open in Google Maps
         </a>
-        <a class="alt" href="https://www.google.com/maps/search/?api=1&amp;query=Shubh+Kesar+Garden%2C+Shobhagpura+100+Feet+Road%2C+Udaipur" target="_blank" rel="noopener">Not opening? Search the venue in Maps</a>
       </div>
     </div>
     <div class="cals rv" style="--d:.2s">
-      <a class="cal" download="Milan-Mahi-Wedding.ics" href="data:text/calendar;charset=utf-8,BEGIN%3AVCALENDAR%0D%0AVERSION%3A2.0%0D%0APRODID%3A-//MilanMahi//Wedding//EN%0D%0ABEGIN%3AVEVENT%0D%0AUID%3Amilan-mahi-20270201%40wedding%0D%0ADTSTAMP%3A20261209T000000Z%0D%0ADTSTART%3BVALUE%3DDATE%3A20270201%0D%0ADTEND%3BVALUE%3DDATE%3A20270203%0D%0ASUMMARY%3AMilan%20%26%20Mahi%20Wedding%0D%0ALOCATION%3AShubh%20Kesar%20Garden%5C%2C%20Shobhagpura%20100%20Feet%20Road%5C%2C%20Udaipur%0D%0AURL%3Ahttps%3A//maps.app.goo.gl/3nacAYXS8zRJvCnh9%0D%0AEND%3AVEVENT%0D%0AEND%3AVCALENDAR%0D%0A">Add to phone calendar</a>
+      <a class="cal" download="Milan-Mahi-Wedding.ics" href="data:text/calendar;charset=utf-8,BEGIN%3AVCALENDAR%0D%0AVERSION%3A2.0%0D%0APRODID%3A-//MilanMahi//Wedding//EN%0D%0ABEGIN%3AVEVENT%0D%0AUID%3Amilan-mahi-20270201%40wedding%0D%0ADTSTAMP%3A20261209T000000Z%0D%0ADTSTART%3BVALUE%3DDATE%3A20270201%0D%0ADTEND%3BVALUE%3DDATE%3A20270203%0D%0ASUMMARY%3AMilan%20%26%20Mahi%20Wedding%0D%0ALOCATION%3AShubh%20Kesar%20Garden%5C%2C%20Shobhagpura%20100%20Feet%20Road%5C%2C%20Udaipur%0D%0AURL%3Ahttps%3A//www.google.com/maps/place/Shubh%2BKesar%2BGarden/%4024.59731%2C73.7092884%2C17z/data%3D%213m1%214b1%214m6%213m5%211s0x3967e5a241bdf0cf%3A0xa9dbf183db134d28%218m2%213d24.59731%214d73.7092884%2116s%252Fg%252F11c6qd5njv%0D%0AEND%3AVEVENT%0D%0AEND%3AVCALENDAR%0D%0A">Add to phone calendar</a>
       <a class="cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Milan+%26+Mahi+Wedding&amp;dates=20270201/20270203&amp;location=Shubh+Kesar+Garden,+Udaipur">Add to Google Calendar</a>
     </div>
   </section>
@@ -751,6 +757,17 @@ html.js .rv.in{opacity:1;transform:none}
   tick(); setInterval(tick,1000);
 
   /* ----- RSVP saved to the family's Google Sheet ----- */
+  function lantern(text,x,delay,size){
+    if(reduce) return;
+    var el=document.createElement('div'); el.className='wl';
+    el.style.setProperty('--x',x+'%'); el.style.setProperty('--t',(10+Math.random()*4)+'s'); el.style.setProperty('--s',size||1);
+    el.style.animationDelay=(delay||0)+'s';
+    var b=document.createElement('div'); b.className='wl-b'; b.style.animationDuration=(3+Math.random()*2)+'s';
+    b.appendChild(document.createElement('i'));
+    if(text){ var l=document.createElement('span'); l.textContent=text; b.appendChild(l); }
+    el.appendChild(b); document.body.appendChild(el);
+    el.addEventListener('animationend',function(e){ if(e.target===el) el.remove(); });
+  }
   var RSVP_URL='https://script.google.com/macros/s/AKfycbytI5SBggdZiTuullvhQYZyiu8bswBArC0Meqwt6gTDRBvMkaYpMzmvA_SBezfUVh9x/exec';
   var form=document.getElementById('rsvpForm'), rName=document.getElementById('rName'), rMsg=document.getElementById('rMsg'),
       rBtn=document.getElementById('rsvpBtn'), rNote=document.getElementById('rsvpNote'), busy=false;
@@ -763,9 +780,12 @@ html.js .rv.in{opacity:1;transform:none}
     var body=new URLSearchParams({name:n,reply:yes?'Attending':'Not attending, sending blessings',message:rMsg.value.trim()});
     fetch(RSVP_URL,{method:'POST',mode:'no-cors',body:body}).then(function(){
       document.getElementById('thanksName').textContent='Thank you, '+n;
-      document.getElementById('thanksLine').textContent= yes ? 'We are delighted that you will be with us. See you in Udaipur.' : 'You will be missed. Thank you for your love and blessings.';
+      document.getElementById('thanksLine').textContent= yes ? 'We are delighted that you will be celebrating with us. We look forward to welcoming you.' : 'You will be missed. Thank you for your love and blessings.';
       form.classList.add('sent');
       var r=form.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2,90);
+      var m=rMsg.value.trim();
+      lantern(m ? (m.length>90 ? m.slice(0,88)+'...' : m)+' — '+n : 'With love and blessings, '+n,50,0,1.9);
+      lantern('',18,.7,1.05); lantern('',82,1.2,1.2); lantern('',34,2,.85); lantern('',68,2.6,.95);
     }).catch(function(){
       busy=false; rBtn.disabled=false; rBtn.textContent='Send my reply';
       rNote.textContent='Your reply could not be sent. Please check your internet connection and try again.';
