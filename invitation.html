@@ -109,12 +109,22 @@ body.opened .mono{animation:bloom 1.8s cubic-bezier(.2,.8,.2,1) 1.5s both}
 @keyframes cue{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 
 /* ---------- Garland in the wind ---------- */
-.toran{animation:none}
+.toran{animation:none;position:sticky;top:0;z-index:4;pointer-events:none}
+.toran::before{content:"";position:absolute;left:0;right:0;top:0;height:64px;background:linear-gradient(var(--ground) 20%,rgba(254,246,234,0));z-index:-1}
 .toran .pend,.toran .sbeads{transform-box:fill-box;transform-origin:center top}
 .toran .pend{animation:windP 5s ease-in-out infinite;animation-delay:calc(var(--k)*-.42s)}
 .toran .sbeads{animation:windB 5s ease-in-out infinite;animation-delay:calc(var(--k)*-.42s - .25s)}
 @keyframes windP{0%,100%{transform:rotate(-5deg)}22%{transform:rotate(14deg)}45%{transform:rotate(-3deg)}68%{transform:rotate(9deg)}85%{transform:rotate(-7deg)}}
 @keyframes windB{0%,100%{transform:translateX(-2px) skewX(3deg)}22%{transform:translateX(5px) skewX(-8deg)}45%{transform:translateX(-1px) skewX(2deg)}68%{transform:translateX(3px) skewX(-5deg)}85%{transform:translateX(-3px) skewX(4deg)}}
+
+/* ---------- Music button ---------- */
+#mute{position:fixed;right:14px;bottom:14px;z-index:8;width:50px;height:50px;border-radius:50%;border:1px solid var(--gold);background:var(--paper);color:var(--red);display:none;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(163,52,76,.22);-webkit-tap-highlight-color:transparent}
+body.opened #mute.ready{display:grid}
+#mute svg{width:24px;height:24px}
+#mute .off,#mute.muted .on{display:none}
+#mute.muted .off{display:block}
+#mute.muted{color:var(--muted)}
+#mute:not(.muted)::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--gold);animation:ring 2.4s ease-out infinite}
 
 /* ---------- Reveal on scroll ---------- */
 html.js .rv{opacity:0;transform:translateY(34px) scale(.98);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
@@ -408,6 +418,12 @@ html.js .rv.in{opacity:1;transform:none}
   </div>
 </div>
 
+<audio id="song" src="song.mp3" loop preload="none"></audio>
+<button id="mute" type="button" aria-label="Mute music" aria-pressed="false">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.2 8.6a5 5 0 0 1 0 6.8M18.8 6a8.6 8.6 0 0 1 0 12"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg>
+</button>
+
 <div class="toran" aria-hidden="true">
   <svg width="100%" height="92">
     <defs>
@@ -655,10 +671,28 @@ html.js .rv.in{opacity:1;transform:none}
     if(gate.classList.contains('open')) return;
     gate.classList.add('open'); body.classList.remove('locked'); body.classList.add('opened');
     burst(W/2,H/2,80);
+    playSong();
     setTimeout(function(){ burst(W*.25,H*.4,30); burst(W*.75,H*.4,30); },450);
     setTimeout(function(){ gate.style.display='none'; }, reduce?50:2300);
   }
   gate.addEventListener('click',openGate);
+
+  /* ----- music: starts with the tap that opens the doors, with a mute button ----- */
+  var song=document.getElementById('song'), muteBtn=document.getElementById('mute'), wantMusic=true, fadeT;
+  function musicState(playing){ muteBtn.classList.toggle('muted',!playing); muteBtn.setAttribute('aria-label',playing?'Mute music':'Play music'); muteBtn.setAttribute('aria-pressed',playing?'false':'true'); }
+  function fadeIn(){ clearInterval(fadeT); try{ song.volume=0; }catch(x){} fadeT=setInterval(function(){ var v=Math.min(.7,song.volume+.05); try{ song.volume=v; }catch(x){} if(v>=.7) clearInterval(fadeT); },120); }
+  function playSong(){
+    var p; try{ p=song.play(); }catch(x){ musicState(false); return; }
+    if(p&&p.then) p.then(function(){ musicState(true); fadeIn(); }).catch(function(){ musicState(false); });
+  }
+  muteBtn.classList.add('ready'); musicState(false);
+  song.addEventListener('error',function(){ muteBtn.classList.remove('ready'); });
+  muteBtn.addEventListener('click',function(){
+    if(song.paused){ wantMusic=true; playSong(); } else { wantMusic=false; song.pause(); musicState(false); }
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){ song.pause(); } else if(wantMusic && body.classList.contains('opened')) playSong();
+  });
 
   /* ----- garland: each swag and leaf sways on its own, so the wind travels along it ----- */
   var SWAG='<path d="M0 6Q60 96 120 6" fill="none" stroke="#55742a" stroke-width="1.5"/><g stroke="#c9781a" stroke-width="1"><circle cx="12" cy="22" r="8" fill="#f6a01a"/><circle cx="26" cy="36" r="8" fill="#ffc531"/><circle cx="42" cy="46" r="8" fill="#f6a01a"/><circle cx="60" cy="50" r="8" fill="#ffc531"/><circle cx="78" cy="46" r="8" fill="#f6a01a"/><circle cx="94" cy="36" r="8" fill="#ffc531"/><circle cx="108" cy="22" r="8" fill="#f6a01a"/></g>';
