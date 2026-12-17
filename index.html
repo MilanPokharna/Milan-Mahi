@@ -248,6 +248,15 @@ html.js .rv.in{opacity:1;transform:none}
 .dg > span{display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .dg > span > span{display:block;height:1.1em;line-height:1.1}
 
+/* ---------- Music button ---------- */
+#mute{position:fixed;right:14px;bottom:14px;z-index:8;width:50px;height:50px;border-radius:50%;border:1px solid var(--gold);background:linear-gradient(160deg,var(--plum),var(--dusk));color:var(--gold);display:none;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent}
+body.opened #mute.ready{display:grid}
+#mute svg{width:24px;height:24px}
+#mute .off,#mute.muted .on{display:none}
+#mute.muted .off{display:block}
+#mute.muted{color:var(--muted)}
+#mute:not(.muted)::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--gold);animation:ring 2.4s ease-out infinite}
+
 /* ---------- Closing ---------- */
 .closing{gap:12px;padding-top:8px}
 .closing .sign{font-family:var(--display);font-size:clamp(2.4rem,11vw,3.4rem);color:var(--gold);line-height:1.1}
@@ -278,6 +287,12 @@ html.js .rv.in{opacity:1;transform:none}
     </div>
   </div>
 </div>
+
+<audio id="song" src="song.mp3" loop preload="none"></audio>
+<button id="mute" type="button" aria-label="Mute music" aria-pressed="false">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.2 8.6a5 5 0 0 1 0 6.8M18.8 6a8.6 8.6 0 0 1 0 12"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg>
+</button>
 
 <main>
   <section class="hero" id="top">
@@ -443,10 +458,29 @@ html.js .rv.in{opacity:1;transform:none}
     if(gate.classList.contains('open')) return;
     gate.classList.add('open'); body.classList.remove('locked'); body.classList.add('opened');
     burst(W/2,H/2,70);
+    playSong();
     setTimeout(function(){ burst(W*.25,H*.4,30); burst(W*.75,H*.4,30); },450);
     setTimeout(function(){ gate.style.display='none'; }, reduce?50:2300);
   }
   seal.addEventListener('click',openGate); gate.addEventListener('click',openGate);
+
+  /* ----- music: starts with the tap that opens the doors, with a mute button ----- */
+  var song=document.getElementById('song'), muteBtn=document.getElementById('mute'), wantMusic=true, fadeT;
+  function musicState(playing){ muteBtn.classList.toggle('muted',!playing); muteBtn.setAttribute('aria-label',playing?'Mute music':'Play music'); muteBtn.setAttribute('aria-pressed',playing?'false':'true'); }
+  function fadeIn(){ clearInterval(fadeT); try{ song.volume=0; }catch(x){} fadeT=setInterval(function(){ var v=Math.min(.7,song.volume+.05); try{ song.volume=v; }catch(x){} if(v>=.7) clearInterval(fadeT); },120); }
+  function playSong(){
+    if(song.error || song.networkState===3){ try{ song.load(); }catch(x){} }
+    var p; try{ p=song.play(); }catch(x){ musicState(false); return; }
+    if(p&&p.then) p.then(function(){ musicState(true); fadeIn(); }).catch(function(){ musicState(false); });
+  }
+  muteBtn.classList.add('ready'); musicState(false);
+  song.addEventListener('error',function(){ musicState(false); });
+  muteBtn.addEventListener('click',function(){
+    if(song.paused){ wantMusic=true; playSong(); } else { wantMusic=false; song.pause(); musicState(false); }
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){ song.pause(); } else if(wantMusic && body.classList.contains('opened')) playSong();
+  });
 
   /* ----- petals on tap ----- */
   document.addEventListener('pointerdown',function(e){
